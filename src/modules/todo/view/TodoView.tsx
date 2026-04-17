@@ -1,13 +1,13 @@
 import { useTodoViewModel } from "../viewmodel/useTodoViewModel";
 
 export default function TodoView() {
-    const { todos, text, setTex, createTodo, removeTodo} = useTodoViewModel();
+    const { todos, text, setText, createTodo, deleteTodo} = useTodoViewModel();
 
     return (
         <div>
             <h1>Lista de tareas</h1>
 
-            <input value={text} onChange={(e) => setTex(e.target.value)} />
+            <input value={text} onChange={(e) => setText(e.target.value)} />
 
             <button onClick={createTodo}>Agregar</button>
 
@@ -15,7 +15,7 @@ export default function TodoView() {
                 {todos.map((todo)=> (
                     <li key={todo.id}>
                         {todo.text}
-                        <button onClick={() => removeTodo(todo.id)}>X</button>
+                        <button onClick={() => deleteTodo(todo.id)}>X</button>
                     </li>
                 ))}
             </ul>
